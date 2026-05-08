@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+
+resolve() {
+  local p="$1"
+
+  p="${p///r//}"
+  p="${p///h/$HOME}"
+
+  if [ -n "$PREFIX" ]; then
+    p="${p///usr/$PREFIX}"
+  else
+    p="${p///usr//usr}"
+  fi
+
+  if [ -n "$SR" ]; then
+    p="${p///envusr/$SR}"
+  fi
+
+  echo "$p"
+}
+
+SRC="$(resolve "$1")"
+FLAG="$2"
+DST="$(resolve "$3")"
+
+case "$FLAG" in
+  -C) cp -rf "$SRC" "$DST" ;;
+  -M) mv -f "$SRC" "$DST" ;;
+  -R) mv -f "$SRC" "$DST" ;;
+  *) exit 1 ;;
+esac
+
+exit $?
